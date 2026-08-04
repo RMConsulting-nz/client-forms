@@ -84,6 +84,9 @@
     border-radius: 6px;
     margin-bottom: 6px;
     background: #fff;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
   }
   .rank-item .num {
     background: var(--accent);
@@ -100,13 +103,10 @@
   }
   .rank-item .text { flex: 1; font-size: 0.95rem; }
   .rank-item .drag-handle {
-    cursor: grab;
     color: var(--muted);
     font-size: 1.1rem;
     letter-spacing: -2px;
     padding: 0 8px;
-    touch-action: none;
-    user-select: none;
     flex-shrink: 0;
   }
   .rank-item.dragging {
@@ -118,8 +118,6 @@
   .conditional { display: none; }
   .conditional.active { display: block; }
   .actions {
-    position: sticky;
-    bottom: 0;
     background: var(--bg);
     padding: 16px 0 4px;
     margin-top: 8px;
@@ -319,12 +317,11 @@
 
   let draggingItem = null;
 
-  rankList.querySelectorAll('.drag-handle').forEach(handle => {
-    handle.addEventListener('pointerdown', (e) => {
-      const item = handle.closest('.rank-item');
+  rankList.querySelectorAll('.rank-item').forEach(item => {
+    item.addEventListener('pointerdown', (e) => {
       draggingItem = item;
       item.classList.add('dragging');
-      handle.setPointerCapture(e.pointerId);
+      item.setPointerCapture(e.pointerId);
     });
   });
 

@@ -3,281 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Communication Preferences - R M Consulting</title>
+<title>Communication Preferences - Rachel Mackay | On Purpose</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;500;600&display=swap');
   :root {
-    --ink: #2b2b2b;
-    --muted: #6b6b6b;
-    --line: #dcdcdc;
-    --accent: #3b6e64;
-    --accent-light: #eaf2f0;
-    --bg: #fafaf8;
+    --color-primary: #C4472C;
+    --color-primary-hover: #A23A24;
+    --color-secondary: #147D80;
+    --color-text: #241C16;
+    --color-caption: #5E5347;
+    --rule-hairline: #ECE5DA;
+    --accent-amber-ink: #CB7F08;
+    --accent: #147D80;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Mulish', sans-serif;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 32px 16px 80px;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.5rem; margin-bottom: 4px; }
-  .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
-  .intro p { margin: 0 0 10px; }
-  fieldset {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-    background: #fff;
-  }
-  .q-title {
-    font-weight: 600;
-    font-size: 1rem;
-    margin: 0 0 14px;
-  }
-  .toggle-group label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-right: 24px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .option {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid #f0f0f0;
-    cursor: pointer;
-  }
-  .option:last-of-type { border-bottom: none; }
-  .option input[type="radio"] { margin-top: 4px; flex-shrink: 0; }
-  .option .letter { font-weight: 600; }
-  .other-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-top: 8px;
-  }
-  .other-row label { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-  input[type="text"], input[type="email"] {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-family: inherit;
-  }
+  body { margin: 0; background: #F7F3EE; font-family: var(--font-body), sans-serif; color: var(--color-text); }
+  .page { min-height: 100vh; padding: 40px 16px 80px; display: flex; justify-content: center; }
+  .card { max-width: 640px; width: 100%; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(30,20,10,0.13); padding: 40px 36px 32px; position: relative; }
+  .mark { position: absolute; top: 36px; right: 36px; width: 64px; height: 64px; }
+  h1 { font-family: var(--font-heading); font-weight: 800; font-size: 27px; color: var(--color-primary); margin: 0 0 10px; max-width: 460px; line-height: 1.3; }
+  .intro { padding-right: 80px; margin-bottom: 8px; }
+  .intro p { margin: 0 0 10px; font-size: 14px; color: var(--color-caption); line-height: 1.6; max-width: 460px; }
+  .sign-off { font-style: italic; color: var(--color-text); }
+  fieldset { background: #fff; border: 1px solid var(--rule-hairline); border-radius: 10px; padding: 22px 24px; margin: 0 0 18px; }
+  .q-title { font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-secondary); margin: 0 0 14px; line-height: 1.4; }
   .field { margin-bottom: 16px; }
-  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field label { display: block; font-weight: 600; font-size: 13.5px; color: var(--color-text); margin-bottom: 6px; font-family: var(--font-heading); }
+  .required { color: var(--color-primary); }
+  input[type="text"], input[type="email"] { width: 100%; padding: 10px 12px; border: 1px solid var(--rule-hairline); border-radius: 6px; font-size: 14px; font-family: var(--font-body); color: var(--color-text); }
+  .toggle-group { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 4px; }
+  .toggle-group label { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer; }
+  input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+  .option { display: flex; align-items: flex-start; gap: 12px; padding: 12px 10px; border-radius: 8px; cursor: pointer; }
+  .option.selected { background: color-mix(in srgb, var(--accent) 12%, white); }
+  .option input { margin-top: 3px; }
+  .option .letter { font-weight: 700; color: var(--accent-amber-ink); margin-right: 4px; }
+  .option .txt { font-size: 14px; line-height: 1.55; }
+  .other-row { display: flex; align-items: center; gap: 8px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--rule-hairline); }
+  .other-row label { color: var(--color-caption); font-size: 13px; white-space: nowrap; }
+  .other-row input { flex: 1; padding: 8px 10px; font-size: 13.5px; }
+  .rank-hint { font-size: 13px; color: var(--color-caption); margin: -4px 0 14px; }
   .rank-list { list-style: none; margin: 0; padding: 0; }
-  .rank-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 8px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    margin-bottom: 6px;
-    background: #fff;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-  }
-  .rank-item .num {
-    background: var(--accent);
-    color: #fff;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-  .rank-item .text { flex: 1; font-size: 0.95rem; }
-  .rank-item .drag-handle {
-    color: var(--muted);
-    font-size: 1.1rem;
-    letter-spacing: -2px;
-    padding: 0 8px;
-    flex-shrink: 0;
-  }
-  .rank-item.dragging {
-    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
-    background: var(--accent-light);
-    cursor: grabbing;
-  }
-  .rank-hint { font-size: 0.85rem; color: var(--muted); margin: -6px 0 12px; }
+  .rank-item { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border: 1px solid var(--rule-hairline); border-radius: 8px; margin-bottom: 8px; background: #fff; cursor: grab; touch-action: none; user-select: none; }
+  .rank-item.dragging { cursor: grabbing; background: color-mix(in srgb, var(--accent) 10%, white); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+  .rank-item .num { background: var(--accent); color: #fff; border-radius: 50%; width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .rank-item .text { flex: 1; font-size: 14px; }
+  .rank-item .drag-handle { color: var(--color-caption); font-size: 18px; letter-spacing: -2px; padding: 0 8px; flex-shrink: 0; }
   .conditional { display: none; }
   .conditional.active { display: block; }
-  .actions {
-    background: var(--bg);
-    padding: 16px 0 4px;
-    margin-top: 8px;
-  }
-  button.primary {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  button.primary:hover { background: #305a51; }
-  button.secondary {
-    width: 100%;
-    background: #fff;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  .note {
-    font-size: 0.82rem;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 10px;
-  }
-  #status {
-    text-align: center;
-    font-size: 0.9rem;
-    margin-top: 10px;
-    min-height: 1.2em;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .required { color: #b04a4a; }
-  .sign-off { margin-top: 4px; font-style: italic; }
+  button.primary { width: 100%; background: var(--color-primary); color: #fff; border: none; padding: 15px; border-radius: 8px; font-size: 15px; font-weight: 600; font-family: var(--font-heading); cursor: pointer; }
+  button.primary:hover { background: var(--color-primary-hover); }
+  button.secondary { width: 100%; background: #fff; color: var(--color-secondary); border: 1.5px solid var(--color-secondary); padding: 11px; border-radius: 8px; font-size: 13.5px; font-weight: 600; font-family: var(--font-heading); cursor: pointer; margin-top: 10px; }
+  button.secondary:hover { background: var(--color-secondary); color: #fff; }
+  #status { text-align: center; font-size: 13.5px; margin-top: 12px; min-height: 1.2em; color: var(--color-secondary); font-weight: 600; }
+  .note { font-size: 12.5px; color: var(--color-caption); text-align: center; margin-top: 12px; line-height: 1.5; }
+  .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule-hairline); text-align: center; font-family: var(--font-heading); font-weight: 700; font-size: 8.5px; letter-spacing: 1px; color: var(--color-caption); text-transform: uppercase; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Tell me how you like to receive information</h1>
-  <div class="intro">
-    <p>I prefer to present my clients with information in a form that fits their learning preferences. These questions will help me tailor my reporting to your style.</p>
-    <p>Feel free to give me further feedback as we work together. <span class="sign-off">Rachel</span></p>
-  </div>
+<div class="page">
+  <div class="card">
+    <svg class="mark" viewBox="23 20.5 73 73">
+      <circle cx="44" cy="40" r="13" fill="#E0A02E"></circle><circle cx="44" cy="40" r="5.85" fill="#fff"></circle>
+      <circle cx="78" cy="34" r="9" fill="#B5306E"></circle><circle cx="78" cy="34" r="4.05" fill="#fff"></circle>
+      <circle cx="84" cy="66" r="11" fill="#2FA6A0"></circle><circle cx="84" cy="66" r="4.95" fill="#fff"></circle>
+      <circle cx="50" cy="82" r="7" fill="#4A8B3F"></circle><circle cx="50" cy="82" r="3.15" fill="#fff"></circle>
+      <circle cx="30" cy="66" r="6" fill="#E0A02E"></circle><circle cx="30" cy="66" r="2.7" fill="#fff"></circle>
+      <circle cx="62" cy="56" r="17" fill="#C4472C"></circle>
+    </svg>
 
-  <form id="prefsForm">
-
-    <fieldset>
-      <div class="q-title">Your details</div>
-      <div class="field">
-        <label for="name">Your name <span class="required">*</span></label>
-        <input type="text" id="name" required>
-      </div>
-      <div class="field">
-        <label for="org">Organisation (leave blank if not applicable)</label>
-        <input type="text" id="org">
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>I'm working with Rachel as: <span class="required">*</span></label>
-        <div class="toggle-group">
-          <label><input type="radio" name="capacity" value="individual" required> An individual</label>
-          <label><input type="radio" name="capacity" value="organisation" required> Someone representing an organisation</label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <div class="q-title">1. When reviewing options, what's the most helpful way to give you information?</div>
-      <label class="option"><input type="radio" name="q1" value="A" required><span><span class="letter">A:</span> Give me a quick summary of the best path forward and a simple breakdown of the immediate next steps.</span></label>
-      <label class="option"><input type="radio" name="q1" value="B"><span><span class="letter">B:</span> I like a combination of a descriptive summary and visual layouts, like a flowchart or map of how things connect.</span></label>
-      <label class="option"><input type="radio" name="q1" value="C"><span><span class="letter">C:</span> I want the comprehensive detail, the underlying logic, and a deep comparison of all the facts.</span></label>
-      <div class="other-row">
-        <label for="q1other">Other:</label>
-        <input type="text" id="q1other">
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <div class="q-title">2. What layout helps you make decisions most comfortably?</div>
-      <label class="option"><input type="radio" name="q2" value="A" required><span><span class="letter">A:</span> Short, succinct bullet points that I can skim in a few minutes.</span></label>
-      <label class="option"><input type="radio" name="q2" value="B"><span><span class="letter">B:</span> Clear comparison tables, diagrams, or visual examples.</span></label>
-      <label class="option"><input type="radio" name="q2" value="C"><span><span class="letter">C:</span> Comprehensive written explanations that cover every potential roadblock and detail.</span></label>
-      <div class="other-row">
-        <label for="q2other">Other:</label>
-        <input type="text" id="q2other">
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <div class="q-title">3. How do you prefer to receive information?</div>
-      <label class="option"><input type="radio" name="q3style" value="A" required><span><span class="letter">A:</span> Send me the document and then have a discussion after I have reviewed it.</span></label>
-      <label class="option"><input type="radio" name="q3style" value="B"><span><span class="letter">B:</span> Talk me through the key points and then give me the document to review.</span></label>
-      <div class="other-row">
-        <label for="q3styleother">Other:</label>
-        <input type="text" id="q3styleother">
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <div class="q-title">4. When reading a proposal, what information is most critical for you (or your leadership team) to be able to make a decision?</div>
-      <p class="rank-hint">Drag to put these in order, most important at the top.</p>
-      <ol class="rank-list" id="rankList">
-        <li class="rank-item" data-text="The price/costs"><span class="num">1</span><span class="text">The price/costs</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="How long it will take"><span class="num">2</span><span class="text">How long it will take</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="The expected benefits"><span class="num">3</span><span class="text">The expected benefits</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="Stories or examples of how this helped a similar person/organisation"><span class="num">4</span><span class="text">Stories or examples of how this helped a similar person/organisation</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="The safeguards and privacy implications"><span class="num">5</span><span class="text">The safeguards and privacy implications</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="A step-by-step implementation guide"><span class="num">6</span><span class="text">A step-by-step implementation guide</span><span class="drag-handle">⠿</span></li>
-        <li class="rank-item" data-text="The cost on existing staff time and workflows during the change/learning period"><span class="num">7</span><span class="text">The cost on existing staff time and workflows during the change/learning period</span><span class="drag-handle">⠿</span></li>
-      </ol>
-      <div class="other-row">
-        <label for="q3other">Other (not ranked):</label>
-        <input type="text" id="q3other">
-      </div>
-    </fieldset>
-
-    <fieldset id="q4block" class="conditional">
-      <div class="q-title">5. When implementing a new system or change we've agreed on, how do you prefer to be involved?</div>
-      <label class="option"><input type="radio" name="q4" value="A"><span><span class="letter">A:</span> Point me in the right direction and I will do it myself.</span></label>
-      <label class="option"><input type="radio" name="q4" value="B"><span><span class="letter">B:</span> Work with me to get it set up right.</span></label>
-      <label class="option"><input type="radio" name="q4" value="C"><span><span class="letter">C:</span> Do it for me, and then teach me how to use it.</span></label>
-      <div class="other-row">
-        <label for="q4other">Other:</label>
-        <input type="text" id="q4other">
-      </div>
-    </fieldset>
-
-    <fieldset id="q5block" class="conditional">
-      <div class="q-title">6. When rolling out a new project or change in your organisation, how does your leadership team prefer to be involved?</div>
-      <label class="option"><input type="radio" name="q5" value="A"><span><span class="letter">A:</span> High-level oversight; just let us know when it's ready for final review or if a major timeline changes.</span></label>
-      <label class="option"><input type="radio" name="q5" value="B"><span><span class="letter">B:</span> Collaborative check-ins; we like regular touchpoints to make sure the work matches our front-line practice.</span></label>
-      <label class="option"><input type="radio" name="q5" value="C"><span><span class="letter">C:</span> Close involvement; we want to review the exact configurations, rules, and steps as they're being developed.</span></label>
-      <div class="other-row">
-        <label for="q5other">Other:</label>
-        <input type="text" id="q5other">
-      </div>
-    </fieldset>
-
-    <div class="actions">
-      <button type="submit" class="primary">Email my answers to Rachel</button>
-      <button type="button" class="secondary" id="copyBtn">Copy my answers instead</button>
-      <div id="status"></div>
-      <p class="note">Nothing is uploaded anywhere. "Email my answers" opens your own email app with your responses ready to send. If that doesn't work, use "Copy my answers" and paste them into a message or email instead.</p>
+    <h1>Tell me how you like to receive information</h1>
+    <div class="intro">
+      <p>I prefer to present my clients with information in a form that fits their learning preferences. These questions will help me tailor my reporting to your style.</p>
+      <p>Feel free to give me further feedback as we work together. <span class="sign-off">Rachel</span></p>
     </div>
-  </form>
+
+    <form id="prefsForm">
+
+      <fieldset>
+        <div class="q-title">Your details</div>
+        <div class="field">
+          <label for="name">Your name <span class="required">*</span></label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="field">
+          <label for="org">Organisation (leave blank if not applicable)</label>
+          <input type="text" id="org">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>I'm working with Rachel as: <span class="required">*</span></label>
+          <div class="toggle-group">
+            <label><input type="radio" name="capacity" value="individual" required> An individual</label>
+            <label><input type="radio" name="capacity" value="organisation" required> Someone representing an organisation</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="q-title">1. When reviewing options, what's the most helpful way to give you information?</div>
+        <label class="option"><input type="radio" name="q1" value="A" required><span class="txt"><span class="letter">A:</span> Give me a quick summary of the best path forward and a simple breakdown of the immediate next steps.</span></label>
+        <label class="option"><input type="radio" name="q1" value="B"><span class="txt"><span class="letter">B:</span> I like a combination of a descriptive summary and visual layouts, like a flowchart or map of how things connect.</span></label>
+        <label class="option"><input type="radio" name="q1" value="C"><span class="txt"><span class="letter">C:</span> I want the comprehensive detail, the underlying logic, and a deep comparison of all the facts.</span></label>
+        <div class="other-row">
+          <label for="q1other">Other:</label>
+          <input type="text" id="q1other">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="q-title">2. What layout helps you make decisions most comfortably?</div>
+        <label class="option"><input type="radio" name="q2" value="A" required><span class="txt"><span class="letter">A:</span> Short, succinct bullet points that I can skim in a few minutes.</span></label>
+        <label class="option"><input type="radio" name="q2" value="B"><span class="txt"><span class="letter">B:</span> Clear comparison tables, diagrams, or visual examples.</span></label>
+        <label class="option"><input type="radio" name="q2" value="C"><span class="txt"><span class="letter">C:</span> Comprehensive written explanations that cover every potential roadblock and detail.</span></label>
+        <div class="other-row">
+          <label for="q2other">Other:</label>
+          <input type="text" id="q2other">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="q-title">3. How do you prefer to receive information?</div>
+        <label class="option"><input type="radio" name="q3style" value="A" required><span class="txt"><span class="letter">A:</span> Send me the document and then have a discussion after I have reviewed it.</span></label>
+        <label class="option"><input type="radio" name="q3style" value="B"><span class="txt"><span class="letter">B:</span> Talk me through the key points and then give me the document to review.</span></label>
+        <div class="other-row">
+          <label for="q3styleother">Other:</label>
+          <input type="text" id="q3styleother">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="q-title">4. When reading a proposal, what information is most critical for you (or your leadership team) to be able to make a decision?</div>
+        <p class="rank-hint">Drag to put these in order, most important at the top.</p>
+        <ol class="rank-list" id="rankList">
+          <li class="rank-item" data-text="The price/costs"><span class="num">1</span><span class="text">The price/costs</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="How long it will take"><span class="num">2</span><span class="text">How long it will take</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="The expected benefits"><span class="num">3</span><span class="text">The expected benefits</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="Stories or examples of how this helped a similar person/organisation"><span class="num">4</span><span class="text">Stories or examples of how this helped a similar person/organisation</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="The safeguards and privacy implications"><span class="num">5</span><span class="text">The safeguards and privacy implications</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="A step-by-step implementation guide"><span class="num">6</span><span class="text">A step-by-step implementation guide</span><span class="drag-handle">⠿</span></li>
+          <li class="rank-item" data-text="The cost on existing staff time and workflows during the change/learning period"><span class="num">7</span><span class="text">The cost on existing staff time and workflows during the change/learning period</span><span class="drag-handle">⠿</span></li>
+        </ol>
+        <div class="other-row">
+          <label for="q3other">Other (not ranked):</label>
+          <input type="text" id="q3other">
+        </div>
+      </fieldset>
+
+      <fieldset id="q4block" class="conditional">
+        <div class="q-title">5. When implementing a new system or change we've agreed on, how do you prefer to be involved?</div>
+        <label class="option"><input type="radio" name="q4" value="A"><span class="txt"><span class="letter">A:</span> Point me in the right direction and I will do it myself.</span></label>
+        <label class="option"><input type="radio" name="q4" value="B"><span class="txt"><span class="letter">B:</span> Work with me to get it set up right.</span></label>
+        <label class="option"><input type="radio" name="q4" value="C"><span class="txt"><span class="letter">C:</span> Do it for me, and then teach me how to use it.</span></label>
+        <div class="other-row">
+          <label for="q4other">Other:</label>
+          <input type="text" id="q4other">
+        </div>
+      </fieldset>
+
+      <fieldset id="q5block" class="conditional">
+        <div class="q-title">6. When rolling out a new project or change in your organisation, how does your leadership team prefer to be involved?</div>
+        <label class="option"><input type="radio" name="q5" value="A"><span class="txt"><span class="letter">A:</span> High-level oversight; just let us know when it's ready for final review or if a major timeline changes.</span></label>
+        <label class="option"><input type="radio" name="q5" value="B"><span class="txt"><span class="letter">B:</span> Collaborative check-ins; we like regular touchpoints to make sure the work matches our front-line practice.</span></label>
+        <label class="option"><input type="radio" name="q5" value="C"><span class="txt"><span class="letter">C:</span> Close involvement; we want to review the exact configurations, rules, and steps as they're being developed.</span></label>
+        <div class="other-row">
+          <label for="q5other">Other:</label>
+          <input type="text" id="q5other">
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">Email my answers to Rachel</button>
+        <button type="button" class="secondary" id="copyBtn">Copy my answers instead</button>
+        <div id="status"></div>
+        <p class="note">Nothing is uploaded anywhere. "Email my answers" opens your own email app with your responses ready to send. If that doesn't work, use "Copy my answers" and paste them into a message or email instead.</p>
+      </div>
+    </form>
+
+    <div class="footer">On Purpose | Systems that work for people</div>
+  </div>
 </div>
 
 <script>
-  const RECIPIENT = "rachel.consulting@outlook.com";
+  const RECIPIENT = "rachel@onpurpose.nz";
 
-  // Toggle Q4 / Q5 based on individual vs organisation
   const capacityRadios = document.querySelectorAll('input[name="capacity"]');
   const q4block = document.getElementById('q4block');
   const q5block = document.getElementById('q5block');
@@ -285,33 +195,29 @@
     if (r.value === 'individual' && r.checked) {
       q4block.classList.add('active');
       q5block.classList.remove('active');
-      setRequired(q4block, true);
-      setRequired(q5block, false);
+      clearGroup(q5block);
     } else if (r.value === 'organisation' && r.checked) {
       q5block.classList.add('active');
       q4block.classList.remove('active');
-      setRequired(q5block, true);
-      setRequired(q4block, false);
+      clearGroup(q4block);
     }
   }));
 
-  function setRequired(block, isRequired) {
-    block.querySelectorAll('input[type="radio"]').forEach(input => {
-      if (isRequired) {
-        input.setAttribute('data-required-group', 'yes');
-      } else {
-        input.removeAttribute('data-required-group');
-        input.checked = false;
-      }
-    });
+  function clearGroup(block) {
+    block.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
   }
 
-  // Ranking list reorder (drag, via Pointer Events so it works with touch too)
+  document.querySelectorAll('.option').forEach(opt => {
+    const input = opt.querySelector('input[type="radio"]');
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`.option input[name="${input.name}"]`).forEach(i => i.closest('.option').classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
   const rankList = document.getElementById('rankList');
   function refreshNumbers() {
-    [...rankList.children].forEach((li, i) => {
-      li.querySelector('.num').textContent = i + 1;
-    });
+    [...rankList.children].forEach((li, i) => { li.querySelector('.num').textContent = i + 1; });
   }
   refreshNumbers();
 
@@ -330,9 +236,7 @@
     return items.reduce((closest, child) => {
       const box = child.getBoundingClientRect();
       const offset = y - box.top - box.height / 2;
-      if (offset < 0 && offset > closest.offset) {
-        return { offset, element: child };
-      }
+      if (offset < 0 && offset > closest.offset) return { offset, element: child };
       return closest;
     }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
   }
@@ -340,19 +244,13 @@
   rankList.addEventListener('pointermove', (e) => {
     if (!draggingItem) return;
     const afterElement = getDragAfterElement(rankList, e.clientY);
-    if (afterElement == null) {
-      rankList.appendChild(draggingItem);
-    } else if (afterElement !== draggingItem.nextElementSibling) {
-      rankList.insertBefore(draggingItem, afterElement);
-    }
+    if (afterElement == null) rankList.appendChild(draggingItem);
+    else if (afterElement !== draggingItem.nextElementSibling) rankList.insertBefore(draggingItem, afterElement);
     refreshNumbers();
   });
 
   function stopDragging() {
-    if (draggingItem) {
-      draggingItem.classList.remove('dragging');
-      draggingItem = null;
-    }
+    if (draggingItem) { draggingItem.classList.remove('dragging'); draggingItem = null; }
   }
   rankList.addEventListener('pointerup', stopDragging);
   rankList.addEventListener('pointercancel', stopDragging);
@@ -362,13 +260,10 @@
     return el ? el.value : '';
   }
 
-  // Pulls the full option wording (not just the letter) from the checked
-  // radio's own label, so the email shows what was actually said, e.g.
-  // "A. Give me a quick summary of the best path forward..."
   function getOptionText(name) {
     const checked = document.querySelector(`input[name="${name}"]:checked`);
     if (!checked) return '';
-    const outerSpan = checked.closest('label').querySelector('span');
+    const outerSpan = checked.closest('label').querySelector('.txt');
     const letterSpan = outerSpan.querySelector('.letter');
     const letter = letterSpan.textContent.replace(':', '').trim();
     const rest = outerSpan.textContent.replace(letterSpan.textContent, '').trim();
@@ -416,19 +311,10 @@
 
   function validate() {
     const form = document.getElementById('prefsForm');
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return false;
-    }
+    if (!form.checkValidity()) { form.reportValidity(); return false; }
     const capacity = getRadioValue('capacity');
-    if (capacity === 'individual' && !getRadioValue('q4')) {
-      showStatus('Please answer question 4.');
-      return false;
-    }
-    if (capacity === 'organisation' && !getRadioValue('q5')) {
-      showStatus('Please answer question 5.');
-      return false;
-    }
+    if (capacity === 'individual' && !getRadioValue('q4')) { showStatus('Please answer question 4.'); return false; }
+    if (capacity === 'organisation' && !getRadioValue('q5')) { showStatus('Please answer question 5.'); return false; }
     return true;
   }
 
@@ -456,7 +342,6 @@
       await navigator.clipboard.writeText(summary);
       showStatus('Copied! Paste it into a message or email to send to Rachel.');
     } catch (err) {
-      // Fallback for browsers/contexts without clipboard API access
       const textarea = document.createElement('textarea');
       textarea.value = summary;
       document.body.appendChild(textarea);
